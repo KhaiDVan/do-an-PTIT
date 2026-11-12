@@ -1,0 +1,314 @@
+/*
+ * login.css - Làm mềm giao diện + hiệu ứng cho nhóm trang ĐĂNG NHẬP
+ * Dùng chung cho: dangnhap, dangky, quenmatkhau, datlaimatkhau, xacnhan (cùng cấu trúc .dangnhapform)
+ * Thứ tự nạp: style.css -> responsive.css -> home.css -> login.css
+ * Chỉ đổi màu/bóng/bo góc/animation, không đụng tới id/class mà JS đang dùng.
+ */
+:root {
+    --lg-teal: #009981;
+    --lg-teal-dark: #00483d;
+    --lg-teal-soft: #e6f5f2;
+    --lg-line: #dfe8e6;
+    --lg-ease: cubic-bezier(.22, .61, .36, 1);
+}
+@keyframes lgUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes lgFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+@keyframes lgShine {
+    from { transform: translateX(-120%) skewX(-20deg); }
+    to   { transform: translateX(480%) skewX(-20deg); }
+}
+
+/* ============ Khung form ============ */
+.dangnhapform {
+    margin: 40px auto 50px;
+    max-width: 1000px;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 34px rgba(0, 72, 61, .14);
+    animation: lgUp .55s var(--lg-ease) both;
+}
+
+/* ---- Bên trái: ảnh minh họa ---- */
+.divimglogin {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 14px;
+    background: linear-gradient(160deg, var(--lg-teal-soft) 0%, #cdeae4 100%);
+    overflow: hidden;
+}
+/* hai vòng tròn mờ trang trí */
+.divimglogin::before,
+.divimglogin::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(0, 153, 129, .12);
+}
+.divimglogin::before {
+    width: 180px;
+    height: 180px;
+    top: -60px;
+    left: -60px;
+}
+.divimglogin::after {
+    width: 140px;
+    height: 140px;
+    right: -50px;
+    bottom: -40px;
+}
+.divimglogin img {
+    position: relative;
+    z-index: 1;
+    max-width: 100%;
+    height: auto;
+    animation: lgFloat 5s ease-in-out infinite;
+    filter: drop-shadow(0 8px 14px rgba(0, 72, 61, .18));
+}
+
+/* ---- Bên phải: nội dung ---- */
+.divctlogin {
+    padding: 38px 70px 34px;
+}
+.labeldangnhap {
+    position: relative;
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--lg-teal-dark);
+}
+.labeldangnhap::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 52px;
+    height: 4px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--lg-teal), var(--lg-teal-dark));
+}
+
+/* ---- Nhãn + ô nhập ---- */
+.lbform {
+    display: block;
+    margin-top: 16px;
+    font-size: .88rem;
+    font-weight: 600;
+    color: #2c3e3a;
+}
+.inputlogin {
+    margin-top: 6px;
+    height: 46px;
+    padding: 10px 14px;
+    background: #f8fbfa;
+    border: 1.5px solid var(--lg-line);
+    border-radius: 10px;
+    color: #222;
+    transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+.inputlogin:hover {
+    border-color: #b6d4cd;
+}
+.inputlogin:focus {
+    outline: none;
+    border-color: var(--lg-teal);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(0, 153, 129, .15);
+}
+/* trình duyệt tự điền: giữ nền sáng, không bị vàng/xanh lè */
+.inputlogin:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 40px #f1f8f6 inset;
+    -webkit-text-fill-color: #222;
+}
+
+/* ---- Nút ---- */
+.btndangnhap,
+.btndangky,
+.btndoimk {
+    position: relative;
+    overflow: hidden;
+    height: 46px;
+    margin-top: 26px;
+    border-radius: 10px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s, background-color .2s, color .2s, filter .2s;
+}
+.btndangnhap,
+.btndoimk {
+    border: none;
+    color: #fff;
+    background: linear-gradient(180deg, #00917a 0%, var(--lg-teal-dark) 100%);
+    box-shadow: 0 6px 14px rgba(0, 72, 61, .28);
+}
+/* vệt sáng chạy qua nút chính */
+.btndangnhap::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 34px;
+    height: 100%;
+    background: rgba(255, 255, 255, .28);
+    transform: translateX(-120%) skewX(-20deg);
+    animation: lgShine 4s 1.2s ease-in-out infinite;
+}
+.btndangky {
+    padding: 0;
+    color: var(--lg-teal-dark);
+    background: #fff;
+    border: 2px solid var(--lg-teal);
+    box-shadow: none;
+    margin-left: 8%;
+}
+@media (hover: hover) {
+    .btndangnhap:hover,
+    .btndoimk:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(0, 72, 61, .36);
+    }
+    .btndangky:hover {
+        background: var(--lg-teal);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(0, 153, 129, .3);
+    }
+}
+.btndangnhap:active,
+.btndangky:active,
+.btndoimk:active {
+    transform: scale(.97);
+    filter: brightness(.95);
+}
+.btndangnhap:focus-visible,
+.btndangky:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(0, 153, 129, .3);
+}
+
+/* chừa khoảng trống dưới hàng nút (các nút đang float) */
+.divctlogin form::after {
+    content: "";
+    display: block;
+    clear: both;
+    height: 18px;
+}
+/* ---- Đường kẻ "hoặc" + nút Google ---- */
+.divctlogin hr {
+    position: relative;
+    height: 0;
+    margin: 6px 0 24px;
+    border: 0;
+    border-top: 1px solid var(--lg-line);
+    opacity: 1;
+    overflow: visible;
+}
+.divctlogin hr::after {
+    content: "hoặc";
+    position: absolute;
+    left: 50%;
+    top: -10px;
+    transform: translateX(-50%);
+    padding: 0 12px;
+    background: #fff;
+    color: #8aa09b;
+    font-size: .82rem;
+    line-height: 20px;
+}
+.parentlogingg {
+    height: 56px;
+}
+.logindiv {
+    transition: transform .2s;
+}
+.lbquenmk {
+    position: relative;
+    margin-top: 8px;
+    color: var(--lg-teal-dark);
+    font-weight: 600;
+    transition: color .2s;
+}
+.lbquenmk::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background: var(--lg-teal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s var(--lg-ease);
+}
+@media (hover: hover) {
+    .lbquenmk:hover {
+        color: var(--lg-teal);
+    }
+    .lbquenmk:hover::after {
+        transform: scaleX(1);
+    }
+}
+
+/* ============ Màn hình nhỏ ============ */
+@media (max-width: 991.98px) {
+    .divctlogin {
+        padding: 32px 36px 28px;
+    }
+}
+@media (max-width: 767.98px) {
+    .dangnhapform {
+        margin: 16px 12px 30px;
+        width: auto;
+        border-radius: 16px;
+    }
+    .divimglogin {
+        padding: 14px;
+        max-height: 130px;
+    }
+    .divimglogin img {
+        max-height: 100px;
+    }
+    .divctlogin {
+        padding: 22px 18px 26px;
+    }
+    .labeldangnhap {
+        font-size: 1.35rem;
+        margin-bottom: 16px;
+    }
+    .inputlogin {
+        height: 48px;
+        font-size: 16px; /* >=16px để iPhone không tự phóng to */
+    }
+    .btndangnhap,
+    .btndangky,
+    .btndoimk {
+        height: 48px;
+        margin-left: 0;
+        margin-top: 14px;
+    }
+    .btndangnhap {
+        margin-top: 24px;
+    }
+    .parentlogingg {
+        overflow: hidden;
+    }
+}
+
+/* ============ Người dùng tắt hiệu ứng chuyển động ============ */
+@media (prefers-reduced-motion: reduce) {
+    .dangnhapform,
+    .divimglogin img,
+    .btndangnhap::after {
+        animation: none !important;
+    }
+}

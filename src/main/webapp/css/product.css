@@ -1,0 +1,215 @@
+/*
+ * product.css - Làm mềm giao diện + hiệu ứng cho TRANG LỌC SẢN PHẨM (views/user/product.html)
+ * Thứ tự nạp: style.css -> responsive.css -> home.css -> product.css
+ * (home.css cung cấp style dùng chung: thẻ sản phẩm, tiêu đề khu vực, nút Xem thêm, skeleton, nền trang)
+ * File này chỉ thêm phần riêng của khung lọc / tìm kiếm / sắp xếp.
+ */
+
+@keyframes pfFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes pfShine {
+    from { transform: translateX(-120%) skewX(-20deg); }
+    to   { transform: translateX(260%) skewX(-20deg); }
+}
+
+/* ============ Khung lọc ============ */
+.headerfilterpro {
+    position: relative;
+    margin-top: 30px;
+    padding: 22px 24px 18px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 72, 61, .1);
+    overflow: hidden;
+    animation: pfFadeIn .5s cubic-bezier(.22, .61, .36, 1) both;
+}
+/* dải màu mảnh trên đỉnh khung */
+.headerfilterpro::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #009981, #00483d);
+}
+.headerfilterpro h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #00483d;
+}
+.headerfilterpro h3::before {
+    content: "\f0b0"; /* biểu tượng phễu lọc (Font Awesome 5) */
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: .95rem;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #e6f5f2;
+    color: #009981;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.headerfilterpro hr {
+    margin: 14px 0 6px;
+    border: 0;
+    border-top: 2px solid #e6f5f2;
+    opacity: 1;
+}
+.headerfilterpro .row {
+    --bs-gutter-y: .85rem;
+    --bs-gutter-x: 1rem;
+    margin-top: 0;
+}
+
+/* ============ Ô nhập / ô chọn ============ */
+.headerfilterpro .form-control {
+    height: 44px;
+    border: 1.5px solid #dfe8e6;
+    border-radius: 10px;
+    background-color: #f8fbfa;
+    font-size: .92rem;
+    color: #222;
+    transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+.headerfilterpro .form-control::placeholder {
+    color: #8aa09b;
+}
+.headerfilterpro .form-control:hover {
+    border-color: #b6d4cd;
+}
+.headerfilterpro .form-control:focus {
+    outline: none;
+    border-color: #009981;
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(0, 153, 129, .15);
+}
+/* mũi tên chọn đồng nhất giữa các trình duyệt */
+.headerfilterpro select.form-control {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 34px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23009981' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+/* ============ Nút Lọc sản phẩm ============ */
+.headerfilterpro .btn-danger {
+    position: relative;
+    overflow: hidden;
+    height: 44px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(180deg, #00917a 0%, #00483d 100%);
+    box-shadow: 0 4px 10px rgba(0, 72, 61, .25);
+    transition: transform .2s, box-shadow .2s, filter .2s;
+}
+.headerfilterpro .btn-danger::before {
+    content: "\f002"; /* kính lúp */
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    margin-right: 8px;
+    font-size: .85rem;
+}
+/* vệt sáng chạy qua nút khi rê chuột */
+.headerfilterpro .btn-danger::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 36px;
+    height: 100%;
+    background: rgba(255, 255, 255, .28);
+    transform: translateX(-120%) skewX(-20deg);
+}
+@media (hover: hover) {
+    .headerfilterpro .btn-danger:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(0, 72, 61, .35);
+    }
+    .headerfilterpro .btn-danger:hover::after {
+        animation: pfShine .7s ease;
+    }
+}
+.headerfilterpro .btn-danger:active {
+    transform: scale(.97);
+    filter: brightness(.95);
+}
+.headerfilterpro .btn-danger:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(0, 153, 129, .3);
+}
+
+/* ============ Danh sách kết quả ============ */
+#sanphamloc {
+    margin-top: 6px;
+    min-height: 60px;
+}
+/* Thông báo "không có sản phẩm": chỉ hiện sau 8 giây nếu vẫn chưa có thẻ nào
+   (lúc đó khung chờ đã tự ẩn). Mỗi lần bấm Lọc, danh sách bị xóa nên đếm lại từ đầu. */
+#sanphamloc:not(:has(.singleproduct))::after {
+    content: "Không tìm thấy sản phẩm phù hợp. Hãy thử đổi hoặc bỏ bớt bộ lọc nhé.";
+    display: block;
+    width: 100%;
+    padding: 36px 16px;
+    margin-top: 15px;
+    text-align: center;
+    color: #6b7f7a;
+    font-size: .95rem;
+    background: #fff;
+    border: 1.5px dashed #cfe3de;
+    border-radius: 14px;
+    animation: pfFadeIn .4s 8s both;
+}
+
+/* ============ Màn hình nhỏ ============ */
+@media (max-width: 991.98px) {
+    .headerfilterpro {
+        padding: 18px 16px 14px;
+    }
+}
+@media (max-width: 575.98px) {
+    .headerfilterpro {
+        margin-top: 16px;
+        border-radius: 14px;
+    }
+    .headerfilterpro h3 {
+        font-size: 1.05rem;
+    }
+    .headerfilterpro .row {
+        --bs-gutter-x: .6rem;
+        --bs-gutter-y: .6rem;
+    }
+    /* ô tìm kiếm và nút Lọc chiếm cả hàng, 4 ô chọn xếp 2 cột */
+    .headerfilterpro .row > div:first-child,
+    .headerfilterpro .row > div:last-child {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    .headerfilterpro .btn-danger {
+        height: 46px;
+    }
+    .headerfilterpro .form-control {
+        font-size: 16px; /* >=16px để iOS không tự phóng to khi chạm vào ô */
+    }
+}
+
+/* ============ Người dùng tắt hiệu ứng chuyển động ============ */
+@media (prefers-reduced-motion: reduce) {
+    .headerfilterpro,
+    #sanphamloc::after {
+        animation: none !important;
+    }
+}

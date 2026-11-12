@@ -1,0 +1,512 @@
+/*
+ * checkout.css - Làm mềm giao diện + hiệu ứng cho TRANG THANH TOÁN (views/user/thanhtoan.html)
+ * Thứ tự nạp: style.css -> responsive.css -> checkout.css
+ * Chỉ đổi màu/bóng/bo góc/animation, không đụng tới id/class mà JS đang dùng.
+ */
+:root {
+    --ck-teal: #009981;
+    --ck-teal-dark: #00483d;
+    --ck-teal-soft: #e6f5f2;
+    --ck-line: #dfe8e6;
+    --ck-muted: #6b7f7a;
+    --ck-ease: cubic-bezier(.22, .61, .36, 1);
+}
+@keyframes ckUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes ckIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+@keyframes ckPop {
+    0%   { transform: scale(.6); }
+    60%  { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+@keyframes ckShine {
+    from { transform: translateX(-120%) skewX(-20deg); }
+    to   { transform: translateX(380%) skewX(-20deg); }
+}
+
+body {
+    background: #fff;
+}
+/* .row nằm trực tiếp trong body (không có container) nên bỏ lề âm để không tràn ngang */
+body > .row {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* ============ Cột trái: thông tin ============ */
+.checkoutdiv {
+    padding-top: 14px;
+    background: #fff;
+}
+.checkoutdiv .imgcheckout,
+.imgcheckout {
+    max-height: 56px;
+    width: auto;
+    max-width: 220px;
+    object-fit: contain;
+}
+.divimglogocheck {
+    height: auto;
+    min-height: 60px;
+    justify-content: center;
+    padding: 6px 0;
+}
+.inforship {
+    margin-top: 10px;
+}
+.inforship > .row > div {
+    animation: ckUp .5s var(--ck-ease) both;
+}
+.inforship > .row > div:nth-child(2) {
+    animation-delay: .1s;
+}
+.titlecheckout {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ck-teal-dark);
+    margin-bottom: 4px;
+}
+.titlecheckout::before {
+    content: "\f3c5"; /* ghim vị trí */
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: .9rem;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--ck-teal-soft);
+    color: var(--ck-teal);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+/* tiêu đề thứ 2 (Thanh toán) dùng biểu tượng thẻ */
+.inforship > .row > div:nth-child(2) .titlecheckout::before {
+    content: "\f09d";
+}
+
+/* ---- Ô nhập ---- */
+.inforship .form-control {
+    height: 46px;
+    border: 1.5px solid var(--ck-line);
+    border-radius: 10px;
+    background-color: #f8fbfa;
+    transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+.inforship textarea.form-control {
+    height: auto;
+    min-height: 96px;
+    resize: vertical;
+}
+.inforship .form-control:hover {
+    border-color: #b6d4cd;
+}
+.inforship .form-control:focus {
+    outline: none;
+    border-color: var(--ck-teal);
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(0, 153, 129, .15);
+}
+.inforship .form-control[readonly] {
+    background-color: #f1f5f4;
+    color: #3a4f4a;
+    cursor: default;
+}
+.inforship .form-control[readonly]:focus {
+    border-color: var(--ck-line);
+    box-shadow: none;
+}
+.inforship select.form-control {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 36px;
+    cursor: pointer;
+    background-color: #fff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23009981' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+.lbsatop {
+    font-size: .88rem;
+    color: #2c3e3a;
+}
+.fomd {
+    margin-top: 14px;
+}
+
+/* ---- Phương thức thanh toán: mỗi dòng là một thẻ chọn ---- */
+.tablepay {
+    border: none;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    margin: 4px 0 0;
+    background: transparent;
+}
+.tablepay tr {
+    cursor: pointer;
+}
+.tablepay td {
+    padding: 14px 16px;
+    vertical-align: middle;
+    background: #fff;
+    border: 1.5px solid var(--ck-line) !important;
+    border-style: solid !important;
+    transition: border-color .2s, background-color .2s, box-shadow .2s;
+}
+.tablepay td:first-child {
+    border-right: none !important;
+    border-radius: 12px 0 0 12px;
+}
+.tablepay td:last-child {
+    border-left: none !important;
+    border-radius: 0 12px 12px 0;
+    width: 64px;
+    text-align: center;
+}
+@media (hover: hover) {
+    .tablepay tr:hover td {
+        border-color: #9fd2c7 !important;
+        box-shadow: 0 4px 12px rgba(0, 72, 61, .08);
+    }
+}
+.tablepay tr:has(input:checked) td {
+    background: var(--ck-teal-soft);
+    border-color: var(--ck-teal) !important;
+}
+.momopay {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+.paycode {
+    font-size: 26px;
+    color: var(--ck-teal);
+}
+.radiocustom {
+    margin-bottom: 0;
+    padding-left: 34px;
+    font-size: .95rem;
+    font-weight: 500;
+    line-height: 22px;
+}
+.radiocustom .checkmark,
+.radiocustom input ~ .checkmark,
+.radiocustom:hover input ~ .checkmark {
+    width: 22px;
+    height: 22px;
+    background-color: #fff;
+    border: 2px solid #b9cbc7;
+    transition: border-color .2s, background-color .2s;
+}
+.radiocustom input:checked ~ .checkmark {
+    background-color: var(--ck-teal);
+    border-color: var(--ck-teal);
+    animation: ckPop .3s var(--ck-ease);
+}
+.radiocustom .checkmark:after {
+    top: 5px;
+    left: 5px;
+}
+
+.notecheckout {
+    margin-top: 18px;
+    padding: 14px 16px 14px 46px;
+    position: relative;
+    background: #f4faf8;
+    border-radius: 12px;
+    color: var(--ck-muted);
+    font-size: .88rem;
+    line-height: 1.55;
+}
+.notecheckout hr {
+    display: none;
+}
+.notecheckout::before {
+    content: "\f05a";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 16px;
+    top: 14px;
+    color: var(--ck-teal);
+    font-size: 1.1rem;
+}
+
+/* ============ Cột phải: tóm tắt đơn ============ */
+#checkright {
+    background: var(--ck-teal-soft);
+}
+.infordoncheck {
+    background: transparent;
+    min-height: 100vh;
+    padding: 20px 6px 40px;
+    animation: ckIn .5s .1s both;
+}
+@media (min-width: 768px) {
+    .infordoncheck {
+        position: sticky;
+        top: 0;
+        align-self: flex-start;
+    }
+    #checkright {
+        align-self: stretch;
+    }
+}
+.dhcheck {
+    color: var(--ck-teal-dark);
+    font-size: 1.15rem;
+}
+#listproductcheck {
+    margin: 14px 4px 0;
+    padding: 6px 10px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0, 72, 61, .08);
+    max-height: 46vh;
+    overflow-y: auto;
+}
+#listproductcheck > .row {
+    align-items: center;
+    padding: 12px 0;
+    margin: 0;
+    border-bottom: 1px dashed #dbe9e6;
+    animation: ckUp .4s var(--ck-ease) both;
+}
+#listproductcheck > .row:last-child {
+    border-bottom: none;
+}
+.colimgcheck {
+    padding-top: 8px;
+}
+.procheckout {
+    border-radius: 10px;
+    border: 1px solid #e7efed;
+    background: #fff;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    padding: 3px;
+}
+.slpro {
+    background: linear-gradient(180deg, #00917a, var(--ck-teal-dark));
+    top: -2px;
+    right: 6px;
+    box-shadow: 0 2px 6px rgba(0, 72, 61, .3);
+    font-weight: 600;
+}
+.namecheck {
+    color: #1f2d2a;
+    line-height: 1.35;
+}
+.colorcheck {
+    display: block;
+    margin-top: 2px;
+}
+.pricecheck {
+    align-self: stretch;
+    text-align: right;
+}
+.pricecheck span {
+    right: 12px;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    font-weight: 700;
+    color: var(--ck-teal-dark);
+    font-size: .9rem;
+    white-space: nowrap;
+}
+
+/* ---- Mã giảm giá ---- */
+.magg {
+    margin: 16px 4px 0;
+    padding: 0;
+}
+.magg > .col-8,
+.magg > .col-4 {
+    padding-right: 0;
+}
+.magg .form-control {
+    height: 46px;
+    border: 1.5px solid var(--ck-line);
+    border-radius: 10px 0 0 10px;
+    background: #fff;
+    transition: border-color .2s, box-shadow .2s;
+}
+.magg .form-control:focus {
+    outline: none;
+    border-color: var(--ck-teal);
+    box-shadow: 0 0 0 4px rgba(0, 153, 129, .15);
+}
+.btnmagg {
+    height: 46px;
+    border-radius: 0 10px 10px 0;
+    color: #fff;
+    font-weight: 600;
+    background: linear-gradient(180deg, #00917a, var(--ck-teal-dark));
+    transition: filter .2s, transform .2s;
+}
+@media (hover: hover) {
+    .btnmagg:hover {
+        filter: brightness(1.12);
+    }
+}
+.btnmagg:active {
+    transform: scale(.97);
+}
+.successvou {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #e8f7ee;
+    color: #1e9d57;
+    border-radius: 8px;
+    font-size: .88rem;
+    font-weight: 600;
+    animation: ckUp .3s var(--ck-ease) both;
+}
+.successvou::before {
+    content: "\f058";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    margin-right: 6px;
+}
+#blockmessErr .fa-warning,
+#blockmessErr i {
+    display: block;
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #fdecee;
+    border-radius: 8px;
+    font-style: normal;
+    font-size: .88rem;
+    animation: ckUp .3s var(--ck-ease) both;
+}
+#messerr {
+    color: #d8344a;
+}
+
+/* ---- Bảng tiền ---- */
+.magg .table {
+    margin: 14px 0 0;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 72, 61, .08);
+    border-collapse: separate;
+    border-spacing: 0;
+}
+.magg .table td {
+    padding: 11px 16px;
+    border: none;
+    border-bottom: 1px solid #eef3f2;
+    background: transparent;
+    color: #44625b;
+}
+.magg .table tr:last-child td {
+    border-bottom: none;
+    background: #f4faf8;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    color: var(--ck-teal-dark);
+    font-weight: 700;
+}
+.colright {
+    font-weight: 600;
+    color: #1f2d2a;
+}
+.ylsbold {
+    color: var(--ck-teal) !important;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+#moneyDiscount {
+    color: #1e9d57;
+}
+
+/* ---- Nút Đặt hàng ---- */
+.btndathang {
+    position: relative;
+    overflow: hidden;
+    margin-top: 16px;
+    height: 52px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: .03em;
+    background: linear-gradient(180deg, #00917a 0%, var(--ck-teal-dark) 100%);
+    box-shadow: 0 6px 16px rgba(0, 72, 61, .3);
+    transition: transform .2s, box-shadow .2s, filter .2s;
+}
+.btndathang::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 100%;
+    background: rgba(255, 255, 255, .28);
+    transform: translateX(-120%) skewX(-20deg);
+    animation: ckShine 3.5s 1s ease-in-out infinite;
+}
+@media (hover: hover) {
+    .btndathang:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(0, 72, 61, .38);
+    }
+}
+.btndathang:active {
+    transform: scale(.98);
+    filter: brightness(.95);
+}
+
+/* ============ Màn hình nhỏ ============ */
+@media (max-width: 767.98px) {
+    .checkoutdiv {
+        padding: 6px 14px 22px;
+    }
+    #checkright {
+        padding: 0;
+    }
+    .infordoncheck {
+        min-height: 0;
+        padding: 18px 12px 28px;
+    }
+    #listproductcheck {
+        max-height: none;
+        margin: 12px 0 0;
+    }
+    .magg {
+        margin: 14px 0 0;
+    }
+    .tablepay td {
+        padding: 12px;
+    }
+    .btndathang {
+        height: 54px;
+    }
+    .inforship .form-control,
+    .magg .form-control {
+        font-size: 16px; /* >=16px để iOS không tự phóng to */
+    }
+}
+
+/* ============ Người dùng tắt hiệu ứng chuyển động ============ */
+@media (prefers-reduced-motion: reduce) {
+    .inforship > .row > div,
+    .infordoncheck,
+    #listproductcheck > .row,
+    .successvou,
+    .btndathang::after,
+    .radiocustom input:checked ~ .checkmark {
+        animation: none !important;
+    }
+}

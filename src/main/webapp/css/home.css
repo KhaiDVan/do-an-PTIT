@@ -1,0 +1,410 @@
+/*
+ * home.css - Làm mềm giao diện + hiệu ứng cho TRANG CHỦ (views/user/index.html)
+ * Nạp SAU style.css và responsive.css. Chỉ thêm lớp trang trí (màu, bóng, bo góc, animation),
+ * không đổi kích thước/bố cục nên không ảnh hưởng responsive.css.
+ */
+:root {
+    --hm-teal-dark: #00483d;
+    --hm-teal: #009981;
+    --hm-teal-soft: #e6f5f2;
+    --hm-red: #fd475a;
+    --hm-text: #222;
+    --hm-radius: 14px;
+    --hm-shadow: 0 2px 8px rgba(0, 72, 61, .08);
+    --hm-shadow-hover: 0 14px 30px rgba(0, 72, 61, .18);
+    --hm-ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+::selection {
+    background: var(--hm-teal);
+    color: #fff;
+}
+body {
+    background: linear-gradient(180deg, #f4f7f6 0%, #eef3f2 100%);
+    background-attachment: fixed;
+}
+
+/* ============ Keyframes ============ */
+@keyframes hmFadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes hmSlideRight {
+    from { opacity: 0; transform: translateX(-30px); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes hmPop {
+    from { opacity: 0; transform: translateY(10px) scale(.96); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes hmShimmer {
+    to { background-position: -200% 0; }
+}
+@keyframes hmHideSkeleton {
+    to { opacity: 0; height: 0; margin: 0; visibility: hidden; }
+}
+@keyframes hmKenBurns {
+    from { transform: scale(1); }
+    to   { transform: scale(1.06); }
+}
+@keyframes hmPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(0, 123, 255, .5); }
+    70%  { box-shadow: 0 0 0 14px rgba(0, 123, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 123, 255, 0); }
+}
+@keyframes hmBounceDown {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(4px); }
+}
+@keyframes hmShine {
+    from { transform: translateX(-120%) skewX(-20deg); }
+    to   { transform: translateX(260%) skewX(-20deg); }
+}
+
+/* ============ Banner trượt ============ */
+.bannerindex {
+    border-radius: 18px;
+    /* không dùng overflow:hidden ở đây: .carousel-inner của Bootstrap đã cắt góc bo rồi */
+    box-shadow: 0 10px 28px rgba(0, 72, 61, .18);
+    animation: hmFadeUp .7s var(--hm-ease) both;
+}
+.carousel-inner-index {
+    border-radius: 18px;
+}
+.carousel-inner-index .carousel-item {
+    transition: transform .9s var(--hm-ease);
+}
+.carousel-inner-index .carousel-item.active img {
+    animation: hmKenBurns 9s ease-out both;
+}
+.bannerindex .carousel-control-prev,
+.bannerindex .carousel-control-next {
+    width: 52px;
+    opacity: 0;
+    transition: opacity .3s;
+}
+.bannerindex:hover .carousel-control-prev,
+.bannerindex:hover .carousel-control-next {
+    opacity: 1;
+}
+.bannerindex .carousel-control-prev-icon,
+.bannerindex .carousel-control-next-icon {
+    background-color: rgba(0, 72, 61, .55);
+    background-size: 50%;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    backdrop-filter: blur(4px);
+    transition: background-color .2s, transform .2s;
+}
+.bannerindex .carousel-control-prev:hover .carousel-control-prev-icon,
+.bannerindex .carousel-control-next:hover .carousel-control-next-icon {
+    background-color: var(--hm-teal-dark);
+    transform: scale(1.12);
+}
+
+/* ============ Tiêu đề từng khu vực ============ */
+.headersection {
+    background: linear-gradient(90deg, var(--hm-teal), #00b89c);
+    border-radius: 6px 0 0 6px;
+    box-shadow: 0 4px 10px rgba(0, 72, 61, .15);
+    animation: hmSlideRight .6s var(--hm-ease) both;
+}
+.headersection h4 {
+    background: linear-gradient(90deg, var(--hm-teal-dark), #006b5b);
+    letter-spacing: .06em;
+    font-weight: 700;
+    position: relative;
+    overflow: hidden;
+}
+/* vệt sáng lướt qua tiêu đề */
+.headersection h4::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 100%;
+    background: rgba(255, 255, 255, .25);
+    animation: hmShine 3.6s ease-in-out infinite;
+}
+
+/* ============ Thẻ sản phẩm ============ */
+.singleproduct {
+    border: 1px solid rgba(0, 72, 61, .06);
+    border-radius: var(--hm-radius);
+    box-shadow: var(--hm-shadow);
+    transition: transform .35s var(--hm-ease), box-shadow .35s var(--hm-ease), border-color .35s;
+    animation: hmFadeUp .55s var(--hm-ease) both;
+    will-change: transform;
+}
+/* các thẻ trong cùng hàng xuất hiện lần lượt */
+.listproduct > div:nth-child(5n+1) .singleproduct { animation-delay: 0s; }
+.listproduct > div:nth-child(5n+2) .singleproduct { animation-delay: .07s; }
+.listproduct > div:nth-child(5n+3) .singleproduct { animation-delay: .14s; }
+.listproduct > div:nth-child(5n+4) .singleproduct { animation-delay: .21s; }
+.listproduct > div:nth-child(5n+5) .singleproduct { animation-delay: .28s; }
+
+.singleproduct > a:has(.productimg) {
+    display: block;
+    overflow: hidden;
+    border-radius: 10px;
+    background: radial-gradient(circle at 50% 55%, #f3faf8 0%, #fff 70%);
+}
+.productimg {
+    transition: transform .5s var(--hm-ease);
+}
+.productname {
+    transition: color .2s;
+}
+.newprice {
+    font-weight: 700;
+}
+.oldprice {
+    color: #9a9a9a;
+}
+.priceproduct {
+    padding-bottom: 6px;
+}
+
+@media (hover: hover) {
+    .singleproduct:hover {
+        transform: translateY(-7px);
+        box-shadow: var(--hm-shadow-hover);
+        border-color: rgba(0, 153, 129, .35);
+    }
+    .singleproduct:hover .productimg {
+        transform: scale(1.08);
+    }
+    .singleproduct:hover .productname {
+        color: var(--hm-teal);
+    }
+}
+.singleproduct:active {
+    transform: scale(.98);
+}
+
+/* Khung chờ (skeleton) khi sản phẩm chưa tải xong; tự ẩn sau 6 giây nếu mục không có dữ liệu */
+.listproduct:not(:has(.singleproduct))::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 240px;
+    margin: 15px 12px 0;
+    border-radius: var(--hm-radius);
+    background: linear-gradient(90deg, #e9eeed 25%, #f6f9f8 50%, #e9eeed 75%);
+    background-size: 200% 100%;
+    animation: hmShimmer 1.4s linear infinite, hmHideSkeleton .3s 6s forwards;
+}
+
+/* ============ Nút "Xem thêm" ============ */
+.xemtatcabtn {
+    background: #fff;
+    color: var(--hm-teal-dark);
+    border: 1.5px solid var(--hm-teal);
+    border-radius: 50px;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(0, 72, 61, .1);
+    transition: background .25s, color .25s, transform .25s, box-shadow .25s;
+}
+.xemtatcabtn i {
+    margin-left: 4px;
+}
+@media (hover: hover) {
+    .xemtatcabtn:hover {
+        background: linear-gradient(180deg, #00917a 0%, var(--hm-teal-dark) 100%);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(0, 72, 61, .28);
+    }
+    .xemtatcabtn:hover i {
+        animation: hmBounceDown .8s ease-in-out infinite;
+    }
+}
+.xemtatcabtn:active {
+    transform: scale(.96);
+}
+
+/* ============ Banner quảng cáo giữa trang ============ */
+.bannerhot1 a {
+    display: block;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: var(--hm-shadow);
+    transition: box-shadow .35s var(--hm-ease), transform .35s var(--hm-ease);
+}
+.bannerhot1 img {
+    display: block;
+    transition: transform .8s var(--hm-ease);
+}
+@media (hover: hover) {
+    .bannerhot1 a:hover {
+        box-shadow: var(--hm-shadow-hover);
+        transform: translateY(-3px);
+    }
+    .bannerhot1 a:hover img {
+        transform: scale(1.04);
+    }
+}
+
+/* ============ Tin tức công nghệ ============ */
+.blogindex {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px 22px 12px;
+    box-shadow: var(--hm-shadow);
+}
+@media (min-width: 768px) {
+    .blogindex {
+        margin-top: 60px;
+    }
+}
+.topblogindex {
+    border-bottom: 2px solid var(--hm-teal-soft);
+}
+.topblogindex h3 {
+    position: relative;
+    padding-left: 12px;
+}
+.topblogindex h3::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 15%;
+    height: 70%;
+    width: 4px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--hm-teal), var(--hm-teal-dark));
+}
+.xemthemblog {
+    transition: letter-spacing .25s, color .25s;
+}
+.xemthemblog i {
+    transition: transform .25s;
+}
+.xemthemblog:hover i {
+    transform: translateX(5px);
+}
+#blogpridiv > a:first-child {
+    display: block;
+    overflow: hidden;
+    border-radius: 12px;
+}
+.blogpriimage {
+    border-radius: 12px;
+    transition: transform .6s var(--hm-ease);
+}
+#blogpridiv:hover .blogpriimage {
+    transform: scale(1.05);
+}
+.titlepriindex {
+    transition: color .2s;
+}
+.titlepriindex:hover {
+    color: var(--hm-teal);
+}
+.singleblogindex {
+    position: relative;
+    border-bottom: 1px dashed #d8e3e0;
+    transition: padding-left .25s var(--hm-ease), background .25s;
+}
+.singleblogindex::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 0;
+    height: 60%;
+    border-radius: 3px;
+    background: var(--hm-teal);
+    transform: translateY(-50%);
+    transition: width .25s var(--hm-ease);
+}
+.singleblogindex:hover {
+    padding-left: 14px;
+    background: linear-gradient(90deg, var(--hm-teal-soft), transparent);
+}
+.singleblogindex:hover::before {
+    width: 4px;
+}
+.singleblogindex a {
+    transition: color .2s;
+}
+.singleblogindex:hover a {
+    color: var(--hm-teal) !important;
+}
+
+/* ============ Hiện dần khi cuộn tới (trình duyệt hỗ trợ scroll-driven animation) ============ */
+@supports (animation-timeline: view()) {
+    .sectionproduct,
+    .bannerhot1 {
+        animation: hmFadeUp linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 30%;
+    }
+    /* thẻ sản phẩm đã có hiệu ứng riêng nên không cần ẩn cả khối */
+    .sectionproduct {
+        animation-name: none;
+    }
+}
+
+/* ============ Nút chat chung ============ */
+.chat-launcher-btn {
+    animation: hmPulse 2.4s ease-out infinite;
+}
+.chat-launcher-btn:hover {
+    animation-play-state: paused;
+}
+.chat-launcher-menu.show {
+    animation: hmPop .22s var(--hm-ease) both;
+    transform-origin: bottom right;
+}
+#chat-box,
+.chat-bot-chatbox {
+    border-radius: 16px;
+    animation: hmPop .25s var(--hm-ease) both;
+    transform-origin: bottom right;
+}
+.chat-launcher-option {
+    transition: background .2s, padding-left .2s;
+}
+.chat-launcher-option:hover {
+    padding-left: 18px;
+}
+.chat-launcher-ico {
+    transition: transform .25s var(--hm-ease), background .25s, color .25s;
+}
+.chat-launcher-option:hover .chat-launcher-ico {
+    transform: scale(1.12) rotate(-6deg);
+    background: #007bff;
+    color: #fff;
+}
+
+/* ============ Footer ============ */
+#footer footer {
+    border-radius: 16px 16px 0 0;
+    overflow: hidden;
+}
+#footer a {
+    transition: color .2s, padding-left .2s;
+}
+#footer a:hover {
+    color: var(--hm-teal) !important;
+}
+
+/* ============ Tôn trọng người dùng tắt hiệu ứng ============ */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

@@ -1,0 +1,499 @@
+html {
+    -webkit-text-size-adjust: 100%;
+}
+body {
+    overflow-x: hidden;
+}
+img {
+    max-width: 100%;
+}
+iframe,
+video {
+    max-width: 100%;
+}
+
+/* ============ 1. HEADER ============ */
+
+/* ---- 1.1 Tablet trở xuống (<= 991.98px) ---- */
+@media (max-width: 991.98px) {
+
+    /* Thanh link phụ phía trên: bỏ position absolute, cho cuộn ngang */
+    .subheader {
+        height: auto;
+        padding: 0;
+    }
+    .subcontainerheader ul {
+        position: static;
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 18px;
+        margin: 0;
+        padding: 8px 4px;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    .subcontainerheader ul::-webkit-scrollbar {
+        display: none;
+    }
+    .subcontainerheader ul li {
+        float: none;
+        margin-left: 0;
+        flex: 0 0 auto;
+    }
+    .subcontainerheader ul li a {
+        font-size: 13px;
+        padding: 4px 0;
+        display: inline-block;
+    }
+
+    /* Hàng logo - tìm kiếm - đơn hàng - giỏ hàng
+       Dùng grid: dòng 1 = logo | kiểm tra đơn | giỏ hàng, dòng 2 = ô tìm kiếm */
+    .headertop {
+        padding-top: 10px;
+    }
+    .headertop > .row {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        grid-template-areas:
+            "logo track cart"
+            "search search search";
+        align-items: center;
+        gap: 10px 12px;
+        margin: 0;
+    }
+    .headertop > .row > [class*="col-"] {
+        width: auto;
+        max-width: none;
+        padding: 0;
+        flex: none;
+    }
+    /* cột 3 (kiểm tra đơn + giỏ hàng) và row bên trong: để các phần tử con tự vào grid */
+    .headertop > .row > [class*="col-"]:last-child,
+    .headertop > .row > [class*="col-"]:last-child > .row {
+        display: contents;
+    }
+    .headertop > .row > [class*="col-"]:first-child {
+        grid-area: logo;
+    }
+    .headertop > .row > [class*="col-"]:nth-child(2) {
+        grid-area: search;
+    }
+    .headertop > .row > [class*="col-"]:last-child > .row > [class*="col-"]:first-child {
+        grid-area: track;
+        width: auto;
+        max-width: none;
+        padding: 0;
+    }
+    .headertop > .row > [class*="col-"]:last-child > .row > [class*="col-"]:last-child {
+        grid-area: cart;
+        width: auto;
+        max-width: none;
+        padding: 0;
+    }
+
+    .logoheader {
+        width: auto;
+        max-width: 220px;
+        max-height: none;
+        object-fit: contain;
+    }
+
+    /* Nút "Kiểm tra đơn hàng" -> chỉ còn icon trên màn nhỏ */
+    .btnkiemtradh {
+        min-height: 40px;
+        padding: 6px 10px;
+        white-space: nowrap;
+    }
+
+    /* Giỏ hàng: bỏ absolute để nằm đúng trong grid */
+    .shoppingcartheader {
+        min-width: 46px;
+        min-height: 40px;
+    }
+    .shopingcontentcart {
+        position: relative;
+        right: auto;
+        display: inline-block;
+    }
+    .cart-total {
+        position: absolute;
+        top: -8px;
+        right: -10px;
+        width: 22px;
+        height: 22px;
+        padding: 4px 0;
+        line-height: 14px;
+        font-size: 11px;
+    }
+
+    /* Ô tìm kiếm full chiều ngang */
+    .searchheader {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        padding: 4px 6px 4px 14px;
+        border-radius: 22px;
+    }
+    .searchheader .inputsearchheader,
+    .inputsearchheader {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+        height: 36px;
+        font-size: 16px; /* >=16px để iOS không tự zoom khi focus */
+    }
+    .btnsearchheader,
+    .btnvoicesearch {
+        position: static;
+        flex: 0 0 auto;
+    }
+    .btnsearchheader {
+        width: 38px;
+        height: 38px;
+        margin-left: 6px;
+    }
+    .btnvoicesearch {
+        width: 34px;
+        height: 34px;
+        margin-left: 4px;
+    }
+
+    /* Thanh thương hiệu / danh mục phụ kiện: xếp dọc, full chiều ngang */
+    .headercategory {
+        margin-top: 10px;
+        padding: 6px 10px;
+        overflow: hidden;
+    }
+    .headercategory::after {
+        content: "";
+        display: block;
+        clear: both;
+    }
+    .listdmindex,
+    .listdanhmucphukien {
+        float: none;
+        width: 100%;
+    }
+    .listdanhmucphukien {
+        border-top: 1px solid rgba(255, 255, 255, .2);
+        margin-top: 4px;
+        padding-top: 4px;
+    }
+    .media-29101 a {
+        padding: 6px 0;
+        font-size: 14px;
+        text-align: center;
+    }
+}
+
+/* ---- 1.2 Điện thoại (<= 575.98px) ---- */
+@media (max-width: 575.98px) {
+    .logoheader {
+        max-width: 190px;
+        max-height: none;
+    }
+    /* Ẩn chữ, giữ icon xe tải cho gọn */
+    .btnkiemtradh .text {
+        display: none;
+    }
+    .btnkiemtradh {
+        width: 44px;
+        height: 40px;
+        padding: 0;
+        text-align: center;
+        border-radius: 10px;
+    }
+    .btnkiemtradh i {
+        position: static;
+        font-size: 22px;
+        line-height: 40px;
+    }
+    .btnkiemtradh .icon {
+        display: block;
+        line-height: 40px;
+    }
+    .imgcartheader {
+        width: 34px;
+    }
+}
+
+/* ============ 2. BỐ CỤC CHUNG ============ */
+@media (max-width: 767.98px) {
+
+    .container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    /* Các cột col-sm-* đứng riêng (không kèm col-N) thì xếp dọc trên màn nhỏ.
+       Thẻ sản phẩm có col-6 nên vẫn giữ 2 cột/hàng. */
+    .contentweb :is(.col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6, .col-sm-7, .col-sm-8, .col-sm-9):not(.col-1, .col-2, .col-3, .col-4, .col-5, .col-6, .col-7, .col-8, .col-9, .col-10, .col-11, .col-12) {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Tiêu đề từng khu vực (khối vát chéo): giữ nguyên hình dạng, chỉ giảm khoảng cách */
+    .headersection {
+        margin-top: 20px;
+        margin-bottom: 12px;
+        max-width: 100%;
+    }
+
+    /* Banner */
+    .bannerindex {
+        margin-top: 12px;
+    }
+    .bannerhot1 {
+        margin-top: 10px;
+    }
+
+    /* Thẻ sản phẩm */
+    .singleproduct,
+    .singleproducts {
+        margin-top: 10px;
+        padding: 8px 6px;
+    }
+     .productimg {
+        width: 100%;
+        margin-left: 0;
+        height: auto;
+        aspect-ratio: 1 / 1;      /* khung vuông, cao bằng chiều rộng thẻ */
+        object-fit: contain;      /* hiện đủ cả ảnh, không cắt, không méo */
+        padding: 6px;
+    }
+    .contentsinglepro {
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+    .productname {
+        font-size: .85rem;
+    }
+    .newprice {
+        font-size: 14px;
+    }
+    .oldprice {
+        display: block;
+        font-size: .75rem;
+    }
+
+    /* Nút "Xem thêm" */
+    .xemtatca {
+        margin-top: 10px;
+    }
+
+    /* Tin tức trang chủ */
+    .blogindex {
+        margin-top: 40px;
+    }
+    .blogpriimage {
+        width: 100%;
+    }
+
+    /* Footer */
+    #footer {
+        margin-top: 40px;
+    }
+    #footer .row > [class*="col-"] {
+        text-align: left;
+    }
+}
+
+/* ============ 3. TRANG CHI TIẾT SẢN PHẨM ============ */
+@media (max-width: 767.98px) {
+    .detailproduct {
+        margin-top: 20px;
+    }
+    .pronamedetail {
+        font-size: 1.1rem;
+    }
+    .imgprodetail {
+        max-height: 320px;
+        object-fit: contain;
+    }
+    .newpricestr {
+        font-size: 1.3rem;
+    }
+    /* Hai nút mua hàng: xếp dọc, full chiều ngang */
+    .btnmuangay,
+    .btnthemgiohang {
+        float: none;
+        display: block;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    .btnthemgiohang {
+        height: 48px;
+    }
+    .btnsosanh {
+        width: 100%;
+    }
+    .motasanphamdetail img,
+    #descriptiondetail img {
+        max-width: 100%;
+        height: auto;
+    }
+    #descriptiondetail table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+/* ============ 4. GIỎ HÀNG / THANH TOÁN / TÀI KHOẢN ============ */
+@media (max-width: 767.98px) {
+    /* Bảng rộng: cho cuộn ngang thay vì làm vỡ trang */
+    .tablecart,
+    .tablepay,
+    .table-order,
+    .tableadd,
+    .table-cart {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .imgprocart {
+        width: 64px;
+    }
+
+    .divbaiviet {
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .checkoutdiv {
+        padding: 0 12px 40px;
+    }
+    #checkright {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    /* Ô nhập: >=16px để iOS không zoom, dễ bấm hơn */
+    .form-control,
+    .form-select,
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+    }
+    .btn,
+    button {
+        min-height: 38px;
+    }
+
+    /* Trang đăng nhập / đăng ký */
+    .loginform,
+    .formlogin,
+    .divlogin {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Modal */
+    .modal-dialog {
+        margin: 10px;
+    }
+}
+
+/* ============ 5. KHUNG CHAT & THANH SO SÁNH ============ */
+@media (max-width: 575.98px) {
+    .chat-container {
+        right: 12px;
+        bottom: 12px;
+    }
+    .chat-button {
+        padding: 9px 14px;
+        font-size: 14px;
+    }
+    .chat-box {
+        width: calc(100vw - 24px);
+        max-width: 380px;
+        right: 12px;
+        bottom: 64px;
+    }
+    .chat-body {
+        height: 50vh;
+        max-height: 400px;
+    }
+    /* Khi thanh so sánh hiện ra thì đẩy nút chat lên để không đè nhau */
+    body:has(.comparebar:not(.collapsed)) .chat-container {
+        bottom: 110px;
+    }
+    body:has(.comparebar:not(.collapsed)) .chat-box {
+        bottom: 160px;
+    }
+}
+
+/* ============ 6. TRANG SO SÁNH ============ */
+@media (max-width: 767.98px) {
+    .comparepage {
+        padding-top: 12px;
+    }
+    .compare-wrap {
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* ============ 7. ĐĂNG NHẬP / ĐĂNG KÝ / QUÊN MẬT KHẨU ============ */
+@media (max-width: 991.98px) {
+    .divctlogin {
+        padding: 30px 40px;
+    }
+}
+@media (max-width: 767.98px) {
+    .dangnhapform {
+        margin-top: 20px;
+        flex-direction: column;
+    }
+    /* Ảnh minh họa: thu thành dải nhỏ phía trên thay vì chiếm 25% bề ngang */
+    .divimglogin {
+        float: none;
+        width: 100%;
+        max-height: 140px;
+        overflow: hidden;
+        text-align: center;
+    }
+    .divimglogin img {
+        width: auto;
+        max-width: 100%;
+        max-height: 140px;
+        object-fit: contain;
+    }
+    .divctlogin {
+        float: none;
+        width: 100%;
+        padding: 20px 16px 24px;
+    }
+    .inputlogin {
+        font-size: 16px;
+        padding: 12px;
+    }
+    /* Hai nút Đăng nhập / Đăng ký: xếp dọc, full chiều ngang */
+    .btndangnhap,
+    .btndangky,
+    .btndoimk {
+        float: none;
+        display: block;
+        width: 100%;
+        margin-left: 0;
+        margin-top: 14px;
+        padding: 12px;
+    }
+    .lbquenmk {
+        float: none;
+        display: block;
+        text-align: center;
+        margin-top: 10px;
+    }
+}
+
+/* ============ 8. TRANG THANH TOÁN (row nằm ngoài .container) ============ */
+@media (max-width: 767.98px) {
+    body > .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}

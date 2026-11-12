@@ -1,0 +1,589 @@
+/*
+ * account.css - Làm mềm giao diện + hiệu ứng cho TRANG TÀI KHOẢN (views/user/taikhoan.html)
+ * Thứ tự nạp: style.css -> responsive.css -> home.css -> account.css
+ * (home.css cung cấp style dùng chung: nền trang, banner, nút Xem thêm...)
+ * Chỉ đổi màu/bóng/bo góc/animation, không đụng tới id/class mà JS đang dùng.
+ */
+:root {
+    --ac-teal: #009981;
+    --ac-teal-dark: #00483d;
+    --ac-teal-soft: #e6f5f2;
+    --ac-line: #e3eeeb;
+    --ac-text: #222;
+    --ac-muted: #6b7f7a;
+    --ac-ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+@keyframes acFadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes acFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+@keyframes acSlideIn {
+    from { opacity: 0; transform: translateX(-12px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ============ Hai khối: menu trái + nội dung phải ============ */
+.navleft,
+.navright {
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 72, 61, .09);
+    border: 1px solid rgba(0, 72, 61, .05);
+    animation: acFadeUp .5s var(--ac-ease) both;
+}
+.navright {
+    padding: 8px 10px 18px;
+    animation-delay: .08s;
+    min-height: 320px;
+}
+@media (min-width: 992px) {
+    .navleft {
+        position: sticky;
+        top: 15px;
+    }
+}
+
+/* ---- Menu trái ---- */
+.navleft {
+    padding: 10px;
+}
+.tabdv {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: auto;
+    padding: 0;
+    margin-bottom: 4px;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: background-color .2s, transform .2s var(--ac-ease);
+}
+.tabdv:last-child {
+    margin-bottom: 0;
+}
+.tabdv a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 16px;
+    color: var(--ac-text);
+    font-size: .95rem;
+    font-weight: 500;
+    transition: color .2s;
+}
+.tabdv .imgau {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    opacity: .75;
+    transition: transform .25s var(--ac-ease), opacity .2s;
+}
+/* vạch màu bên trái, trượt ra khi chọn */
+.tabdv::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18%;
+    height: 64%;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: linear-gradient(180deg, var(--ac-teal), var(--ac-teal-dark));
+    transform: scaleY(0);
+    transition: transform .25s var(--ac-ease);
+}
+.tabdv:hover {
+    background-color: #f1f8f6;
+}
+.tabdv:hover .imgau {
+    transform: scale(1.12);
+    opacity: 1;
+}
+.activetabdv,
+.activetabdv:hover {
+    background-color: var(--ac-teal-soft);
+}
+.activetabdv a {
+    color: var(--ac-teal-dark);
+    font-weight: 700;
+}
+.activetabdv::before {
+    transform: scaleY(1);
+}
+.activetabdv .imgau {
+    opacity: 1;
+}
+
+/* ---- Nội dung từng tab: hiện mượt khi chuyển ---- */
+.tab-pane.active {
+    animation: acFadeIn .35s var(--ac-ease) both;
+}
+
+/* ---- Tiêu đề từng tab ---- */
+.navright .headeraccount {
+    padding: 14px 12px 12px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid var(--ac-teal-soft);
+}
+.navright .fontyel {
+    color: var(--ac-teal-dark) !important;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+    display: inline-block;
+    position: relative;
+    padding-left: 12px;
+}
+.navright .fontyel::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12%;
+    height: 76%;
+    width: 4px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--ac-teal), var(--ac-teal-dark));
+}
+.headeraccount > span {
+    color: var(--ac-muted);
+    font-size: .85rem;
+}
+.textrf {
+    color: var(--ac-muted);
+    font-weight: 500;
+    padding: 4px 12px;
+    background: var(--ac-teal-soft);
+    border-radius: 50px;
+    line-height: normal;
+    display: inline-block;
+}
+.headeraccount .right_flex {
+    top: 6px;
+    right: 8px;
+}
+
+/* ---- Nút thêm địa chỉ ---- */
+.btnsuathongtin {
+    height: 40px;
+    padding: 0 18px;
+    margin: 4px 0 0;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(180deg, #00917a 0%, var(--ac-teal-dark) 100%);
+    box-shadow: 0 4px 10px rgba(0, 72, 61, .25);
+    transition: transform .2s, box-shadow .2s;
+}
+@media (hover: hover) {
+    .btnsuathongtin:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(0, 72, 61, .33);
+    }
+}
+.btnsuathongtin:active {
+    transform: scale(.97);
+}
+
+/* ============ Sổ địa chỉ ============ */
+.contentacc {
+    padding: 0 6px;
+}
+.singleadd {
+    position: relative;
+    margin: 0 0 14px;
+    padding: 6px 4px;
+    background: #fff;
+    border: 1.5px solid var(--ac-line);
+    border-radius: 14px;
+    transition: border-color .25s, box-shadow .25s, transform .25s var(--ac-ease);
+    animation: acFadeUp .45s var(--ac-ease) both;
+}
+.singleadd:nth-child(2) { animation-delay: .06s; }
+.singleadd:nth-child(3) { animation-delay: .12s; }
+.singleadd:nth-child(4) { animation-delay: .18s; }
+.singleadd:nth-child(n+5) { animation-delay: .22s; }
+@media (hover: hover) {
+    .singleadd:hover {
+        border-color: rgba(0, 153, 129, .45);
+        box-shadow: 0 8px 22px rgba(0, 72, 61, .12);
+        transform: translateY(-2px);
+    }
+}
+.tableadd {
+    margin: 0;
+}
+.tableadd,
+.tableadd > :not(caption) > * > * {
+    --bs-table-bg: transparent;
+    --bs-table-accent-bg: transparent;
+    box-shadow: none;
+    background-color: transparent;
+}
+.tableadd .trthead,
+.tableadd .trthead td {
+    background: transparent !important;
+}
+.tableadd .trthead .tdright {
+    font-weight: 700;
+    color: var(--ac-teal-dark);
+}
+.tableadd td {
+    border: none;
+    padding: 6px 12px;
+    background: transparent;
+    vertical-align: top;
+}
+.tableadd .tdleft {
+    width: 130px;
+    color: var(--ac-muted);
+    font-size: .88rem;
+    white-space: nowrap;
+}
+.tableadd .tdright {
+    color: var(--ac-text);
+    font-weight: 500;
+}
+.addressdef {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 10px;
+    border-radius: 50px;
+    background: #e8f7ee;
+    color: #1e9d57;
+    font-size: 11px;
+    font-weight: 600;
+}
+.addressdef:empty {
+    display: none;
+}
+
+/* Sửa / Xóa: nút dạng viên thuốc */
+.actionacc {
+    display: inline-block;
+    margin: 8px 6px 4px 0;
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-size: .85rem;
+    font-weight: 600;
+    transition: background-color .2s, color .2s, transform .2s;
+}
+.acsua {
+    background: var(--ac-teal-soft);
+    color: var(--ac-teal-dark);
+}
+.acdel {
+    background: #fdecee;
+    color: #d8344a;
+}
+@media (hover: hover) {
+    .acsua:hover {
+        background: var(--ac-teal);
+        color: #fff;
+        transform: translateY(-1px);
+    }
+    .acdel:hover {
+        background: #d8344a;
+        color: #fff;
+        transform: translateY(-1px);
+    }
+}
+/* chưa có địa chỉ nào: nhắc nhẹ (hiện sau 2 giây để không nháy khi đang tải) */
+#listaddacc:not(:has(.singleadd))::after {
+    content: "Bạn chưa có địa chỉ nào. Bấm \"+ Thêm địa chỉ mới\" để thêm nhé.";
+    display: block;
+    padding: 34px 16px;
+    text-align: center;
+    color: var(--ac-muted);
+    background: #fff;
+    border: 1.5px dashed #cfe3de;
+    border-radius: 14px;
+    animation: acFadeIn .4s 2s both;
+}
+
+/* ============ Đơn hàng của tôi ============ */
+.table-order {
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+.navright .thead-default {
+    background: var(--ac-teal-soft);
+    border: none !important;
+}
+.navright .thead-default th {
+    background: var(--ac-teal-soft);
+    color: var(--ac-teal-dark);
+    font-size: .85rem;
+    font-weight: 700;
+    border: none;
+    padding: 12px 10px;
+    white-space: nowrap;
+}
+.navright .thead-default th:first-child {
+    border-radius: 10px 0 0 10px;
+}
+.navright .thead-default th:last-child {
+    border-radius: 0 10px 10px 0;
+}
+.table-order tbody td {
+    padding: 14px 10px;
+    border-color: #eef3f2;
+    vertical-align: middle;
+    font-size: .9rem;
+}
+.invoice-row {
+    animation: acSlideIn .4s var(--ac-ease) both;
+    transition: background-color .2s;
+}
+.invoice-row:hover {
+    background-color: #f1f8f6;
+}
+.invoice-row:nth-of-type(4n+3) { animation-delay: .05s; }
+.invoice-row:nth-of-type(4n+5) { animation-delay: .1s; }
+.invoice-row:nth-of-type(4n+7) { animation-delay: .15s; }
+.navright .yls {
+    color: var(--ac-teal);
+    font-weight: 700;
+}
+/* nhãn trạng thái thanh toán / vận chuyển dạng viên thuốc */
+.dathanhtoan,
+.chuathanhtoan,
+.span_ {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 50px;
+    font-size: .78rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+.dathanhtoan {
+    background: #e8f7ee;
+    color: #1e9d57;
+}
+.chuathanhtoan {
+    background: #fff4e0;
+    color: #c77700;
+}
+.span_ {
+    background: #eef2f1;
+    color: #44625b;
+    word-break: break-word;
+}
+.huydon {
+    padding: 8px;
+    border-radius: 50%;
+    color: #d8344a;
+    cursor: pointer;
+    transition: background-color .2s, transform .2s;
+}
+.huydon:hover {
+    background: #fdecee;
+    transform: scale(1.15);
+}
+/* khung chi tiết khi mở một đơn */
+.invoice-detail-content {
+    border: none;
+    border-radius: 12px;
+    background: #f8fbfa;
+    box-shadow: inset 0 0 0 1.5px var(--ac-line);
+}
+.invoice-detail-content.card,
+.collapse-row .card {
+    box-shadow: inset 0 0 0 1.5px var(--ac-line);
+}
+.collapse.show .invoice-detail-content {
+    animation: acFadeUp .35s var(--ac-ease) both;
+}
+
+/* ============ Đổi mật khẩu ============ */
+.passacc {
+    padding: 0 12px;
+}
+.lbacc {
+    display: block;
+    margin: 14px 0 6px;
+    font-size: .88rem;
+    font-weight: 600;
+    color: #2c3e3a;
+}
+.passacc .form-control,
+.modeladdres .form-control,
+.modeladdres .form-select {
+    height: 44px;
+    border: 1.5px solid #dfe8e6;
+    border-radius: 10px;
+    background-color: #f8fbfa;
+    transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+.passacc .form-control:hover,
+.modeladdres .form-control:hover {
+    border-color: #b6d4cd;
+}
+.passacc .form-control:focus,
+.modeladdres .form-control:focus,
+.modeladdres .form-select:focus {
+    outline: none;
+    border-color: var(--ac-teal);
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(0, 153, 129, .15);
+}
+.passacc .btndoimk,
+.modeladdres .btndoimk {
+    width: auto;
+    min-width: 160px;
+    padding: 11px 28px;
+    margin-top: 8px;
+    border-radius: 10px;
+    font-weight: 600;
+    letter-spacing: .03em;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s, filter .2s;
+}
+@media (hover: hover) {
+    .passacc .btndoimk:hover,
+    .modeladdres .btndoimk:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(0, 72, 61, .33);
+    }
+}
+.passacc .btndoimk:active,
+.modeladdres .btndoimk:active {
+    transform: scale(.97);
+    filter: brightness(.95);
+}
+
+/* ============ Cửa sổ thêm/sửa địa chỉ, yêu cầu bảo hành ============ */
+.modeladdres .modal-content {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .25);
+}
+.modeladdres .modal-header {
+    background: var(--ac-teal-soft);
+    border-bottom: 2px solid #d3ebe6;
+    padding: 16px 22px;
+}
+.modeladdres .modal-title {
+    color: var(--ac-teal-dark);
+    font-weight: 700;
+}
+.modeladdres .modal-body {
+    padding: 8px 22px 22px;
+}
+.modal.fade .modal-dialog {
+    transition: transform .3s var(--ac-ease), opacity .3s;
+}
+.modal.fade:not(.show) .modal-dialog {
+    transform: translateY(24px) scale(.97);
+}
+
+/* ============ Màn hình nhỏ ============ */
+@media (max-width: 991.98px) {
+    /* Menu trái -> thanh tab ngang, vuốt được */
+    .navleft .row {
+        margin: 0;
+    }
+    .navleft .sinv {
+        flex: 0 0 100%;
+        max-width: 100%;
+        padding: 0;
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+    .navleft .sinv::-webkit-scrollbar {
+        display: none;
+    }
+    .tabdv {
+        flex: 0 0 auto;
+        width: auto;
+        margin-bottom: 0;
+        border-radius: 50px;
+        background: #f3f7f6;
+    }
+    .tabdv a {
+        padding: 9px 16px;
+        font-size: .9rem;
+        white-space: nowrap;
+    }
+    .tabdv::before {
+        display: none;
+    }
+    .activetabdv,
+    .activetabdv:hover {
+        background: linear-gradient(180deg, #00917a, var(--ac-teal-dark));
+    }
+    .activetabdv a {
+        color: #fff;
+    }
+    .activetabdv .imgau {
+        filter: brightness(0) invert(1);
+    }
+}
+@media (max-width: 767.98px) {
+    .navright {
+    /* bảng đơn hàng rộng: vuốt ngang trong khung thay vì bị cắt */
+    .navright .tab-pane {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .table-order {
+        min-width: 820px;
+    }
+    .table-order td:nth-child(3) {
+        min-width: 180px;
+    }
+        padding: 6px 6px 14px;
+    }
+    .navright .headeraccount {
+        padding: 10px 8px;
+    }
+    .headeraccount .right_flex {
+        position: static;
+        margin-top: 8px;
+    }
+    .btnsuathongtin {
+        width: 100%;
+    }
+    .contentacc {
+        padding: 0;
+    }
+    .tableadd .tdleft {
+        width: 96px;
+    }
+    /* Sửa / Xóa nằm cạnh nhau dưới thẻ địa chỉ */
+    .singleadd > [class*="col-"]:last-child {
+        padding: 0 12px 8px;
+    }
+    .passacc {
+        padding: 0 8px;
+    }
+    .passacc .btndoimk {
+        width: 100%;
+    }
+    .passacc .form-control,
+    .modeladdres .form-control,
+    .modeladdres .form-select {
+        font-size: 16px; /* >=16px để iPhone không tự phóng to khi chạm vào ô */
+    }
+}
+
+/* ============ Người dùng tắt hiệu ứng chuyển động ============ */
+@media (prefers-reduced-motion: reduce) {
+    .navleft,
+    .navright,
+    .singleadd,
+    .invoice-row,
+    .tab-pane.active,
+    .collapse.show .invoice-detail-content {
+        animation: none !important;
+    }
+}
